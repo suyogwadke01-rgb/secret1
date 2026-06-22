@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>💖 Do you love me, Kiwi? 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #2b1a2e 0%, #1e1422 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      padding: 0.8rem;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+    .card {
+      background: rgba(255, 240, 245, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 3rem 1.8rem 3rem 1.8rem;
+      padding: 1.8rem 1.2rem 2.2rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 200, 220, 0.2);
+      text-align: center;
+      border: 1px solid rgba(255, 200, 220, 0.2);
+      transition: all 0.2s;
+      position: relative;
+      z-index: 10;
+      margin: 0.5rem;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #ffe4ec;
+      text-shadow: 0 6px 18px rgba(255, 80, 120, 0.5);
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+    h1 span {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0 0.6rem;
+      border-radius: 60px;
+      font-size: 1.8rem;
+      backdrop-filter: blur(4px);
+    }
+    .sub {
+      color: #fad1dc;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+      font-weight: 300;
+      letter-spacing: 2px;
+      border-top: 1px dashed rgba(255, 180, 200, 0.25);
+      border-bottom: 1px dashed rgba(255, 180, 200, 0.25);
+      padding: 0.4rem 0;
+      display: inline-block;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.8rem;
+      margin: 1.5rem 0 1rem;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 80px;
+    }
+    .btn {
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.6rem;
+      font-weight: 700;
+      border-radius: 60px;
+      background: white;
+      color: #2b1a2e;
+      box-shadow: 0 6px 0 #9e6b7a, 0 10px 24px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: all 0.08s ease;
+      letter-spacing: 2px;
+      min-width: 100px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      touch-action: manipulation;
+      position: relative;
+      z-index: 20;
+    }
+    .btn:active {
+      transform: scale(0.94);
+      box-shadow: 0 3px 0 #9e6b7a;
+    }
+    .btn-yes {
+      background: #ffb6c9;
+      color: #3d1f2b;
+      border-color: #ffd9e4;
+      box-shadow: 0 6px 0 #b16d80, 0 10px 24px rgba(255, 80, 120, 0.4);
+    }
+    .btn-no {
+      background: #d5d0d2;
+      color: #2d1e24;
+      border-color: #ece2e6;
+      box-shadow: 0 6px 0 #8a7b80, 0 10px 24px rgba(0, 0, 0, 0.3);
+      transition: all 0.1s ease;
+      touch-action: manipulation;
+      z-index: 30;
+    }
+    .btn-no.escaped {
+      position: fixed !important;
+      z-index: 999 !important;
+      pointer-events: auto;
+      box-shadow: 0 8px 0 #a07b84, 0 14px 28px rgba(0, 0, 0, 0.6);
+      transform: scale(0.95) rotate(2deg);
+      transition: left 0.07s ease, top 0.07s ease, transform 0.1s;
+      touch-action: manipulation;
+      min-width: 90px;
+      padding: 0.7rem 1.6rem;
+      font-size: 1.4rem;
+      opacity: 1 !important;
+      display: block !important;
+    }
+    .message-box {
+      margin-top: 1.5rem;
+      background: rgba(255, 220, 235, 0.10);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 1rem 0.8rem;
+      border: 1px solid rgba(255, 200, 215, 0.2);
+      color: #ffeef2;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 300;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: all 0.3s ease;
+      word-break: break-word;
+    }
+    .message-box strong {
+      color: #ffd9e4;
+      font-weight: 600;
+      background: rgba(255, 120, 160, 0.15);
+      padding: 0.15rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+    }
+    .message-box .heart-big {
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .balloon {
+      position: fixed;
+      font-size: 4rem;
+      pointer-events: none;
+      z-index: 999;
+      filter: drop-shadow(0 16px 20px rgba(255, 40, 80, 0.5));
+      animation: floatBalloon 16s infinite alternate ease-in-out;
+      opacity: 0.95;
+      transform-origin: center;
+      will-change: transform, top, left;
+      touch-action: none;
+    }
+    @keyframes floatBalloon {
+      0% { transform: translate(0, 0) scale(0.9) rotate(-5deg); }
+      25% { transform: translate(15px, -25px) scale(1.1) rotate(3deg); }
+      50% { transform: translate(-10px, 18px) scale(0.95) rotate(-3deg); }
+      75% { transform: translate(25px, -12px) scale(1.05) rotate(5deg); }
+      100% { transform: translate(-15px, 22px) scale(0.9) rotate(-5deg); }
+    }
+    .mini-heart {
+      position: fixed;
+      font-size: 1.8rem;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftMini 24s infinite alternate ease-in-out;
+      color: #ff8fab;
+    }
+    @keyframes driftMini {
+      0% { transform: translate(0, 0) rotate(0deg) scale(0.8); }
+      100% { transform: translate(40px, -30px) rotate(15deg) scale(1.2); }
+    }
+    /* Floating "Kavita baby" text */
+    .floating-text {
+      position: fixed;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffb6d9;
+      text-shadow: 0 0 20px rgba(255, 80, 150, 0.6), 0 0 40px rgba(255, 40, 120, 0.3);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.6;
+      animation: floatKavita 18s infinite alternate ease-in-out;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      font-family: 'Segoe UI', cursive, sans-serif;
+    }
+    @keyframes floatKavita {
+      0% { transform: translate(0, 0) scale(0.9) rotate(-8deg); opacity: 0.4; }
+      25% { transform: translate(30px, -40px) scale(1.2) rotate(5deg); opacity: 0.7; }
+      50% { transform: translate(-20px, 30px) scale(0.95) rotate(-3deg); opacity: 0.5; }
+      75% { transform: translate(40px, 20px) scale(1.1) rotate(7deg); opacity: 0.8; }
+      100% { transform: translate(-30px, -20px) scale(0.85) rotate(-6deg); opacity: 0.4; }
+    }
+    /* Second floating text with different timing */
+    .floating-text-2 {
+      position: fixed;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ff9ecb;
+      text-shadow: 0 0 20px rgba(255, 60, 140, 0.5);
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.5;
+      animation: floatKavita2 22s infinite alternate ease-in-out;
+      letter-spacing: 3px;
+      white-space: nowrap;
+      font-family: 'Segoe UI', cursive, sans-serif;
+    }
+    @keyframes floatKavita2 {
+      0% { transform: translate(0, 0) scale(0.8) rotate(4deg); opacity: 0.3; }
+      33% { transform: translate(-40px, 30px) scale(1.1) rotate(-6deg); opacity: 0.6; }
+      66% { transform: translate(30px, -30px) scale(0.9) rotate(8deg); opacity: 0.5; }
+      100% { transform: translate(-20px, 40px) scale(1.0) rotate(-4deg); opacity: 0.7; }
+    }
+    .footer-note {
+      margin-top: 0.8rem;
+      color: rgba(255, 200, 215, 0.2);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+    }
+    @media (max-width: 420px) {
+      .card { padding: 1.2rem 0.8rem 1.8rem; border-radius: 2.4rem 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      h1 span { font-size: 1.5rem; }
+      .btn { font-size: 1.3rem; padding: 0.6rem 1.2rem; min-width: 80px; }
+      .btn-group { gap: 1.2rem; }
+      .balloon { font-size: 3.4rem; }
+      .message-box { font-size: 0.9rem; padding: 0.8rem 0.6rem; min-height: 60px; }
+      .floating-text { font-size: 1.6rem; }
+      .floating-text-2 { font-size: 1.3rem; }
+    }
+    @media (max-width: 360px) {
+      .btn { font-size: 1.1rem; padding: 0.5rem 1rem; min-width: 70px; }
+      .btn-group { gap: 0.8rem; }
+      .balloon { font-size: 2.8rem; }
+      .floating-text { font-size: 1.3rem; }
+      .floating-text-2 { font-size: 1.1rem; }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .card { padding: 0.8rem 1rem; max-width: 420px; }
+      h1 { font-size: 1.6rem; }
+      .btn { padding: 0.4rem 1rem; font-size: 1.1rem; min-width: 70px; }
+      .btn-group { gap: 0.8rem; margin: 0.5rem 0; }
+      .message-box { min-height: 50px; padding: 0.4rem 0.6rem; }
+      .balloon { font-size: 2.8rem; }
+      .floating-text { font-size: 1.4rem; }
+      .floating-text-2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating "Kavita baby" texts -->
+  <div class="floating-text" style="top: 8%; left: 5%;">💖 Kavita baby 💖</div>
+  <div class="floating-text-2" style="bottom: 12%; right: 6%;">🌸 Kavita baby 🌸</div>
+  <div class="floating-text" style="top: 45%; right: 3%; animation-duration: 20s; font-size: 2.6rem;">✨ Kavita baby ✨</div>
+  <div class="floating-text-2" style="bottom: 40%; left: 2%; animation-duration: 26s; font-size: 2rem;">💕 Kavita baby 💕</div>
+
+  <div class="balloon" id="mainBalloon">❤️‍🔥</div>
+  <div class="mini-heart" style="top: 8%; left: 5%;">💗</div>
+  <div class="mini-heart" style="bottom: 12%; right: 4%; animation-duration: 28s;">❤️</div>
+  <div class="mini-heart" style="top: 22%; right: 8%; animation-duration: 18s; font-size: 2.2rem;">💖</div>
+  <div class="mini-heart" style="bottom: 25%; left: 3%; animation-duration: 32s;">💕</div>
+
+  <div class="card">
+    <h1>
+      <span>💘</span> Do you love me, Kiwi? <span>💘</span>
+    </h1>
+    <div class="sub">✨ heart says yes ✨</div>
+    <div class="btn-group" id="btnGroup">
+      <button class="btn btn-yes" id="yesBtn">YES</button>
+      <button class="btn btn-no" id="noBtn">NO</button>
+    </div>
+    <div class="message-box" id="messageBox">
+      <span>💭 click YES or NO 💭</span>
+    </div>
+    <div class="footer-note">❤️  forever  ❤️</div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const messageBox = document.getElementById('messageBox');
+      const mainBalloon = document.getElementById('mainBalloon');
+
+      // ---------- balloon movement ----------
+      let balloonX = 0, balloonY = 0;
+      let targetX = 0, targetY = 0;
+      let animationFrame = null;
+
+      function randomPos() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const margin = 50;
+        return {
+          x: margin + Math.random() * (w - margin * 2),
+          y: margin + Math.random() * (h - margin * 2)
+        };
+      }
+
+      let pos = randomPos();
+      balloonX = pos.x;
+      balloonY = pos.y;
+      targetX = pos.x;
+      targetY = pos.y;
+      mainBalloon.style.left = balloonX + 'px';
+      mainBalloon.style.top = balloonY + 'px';
+
+      function wanderBalloon() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const margin = 40;
+        targetX = Math.min(w - margin, Math.max(margin, targetX + (Math.random() - 0.5) * 160));
+        targetY = Math.min(h - margin, Math.max(margin, targetY + (Math.random() - 0.5) * 160));
+      }
+
+      function animateBalloon() {
+        const dx = targetX - balloonX;
+        const dy = targetY - balloonY;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance > 0.5) {
+          const speed = Math.min(7, distance * 0.055);
+          const angle = Math.atan2(dy, dx);
+          balloonX += Math.cos(angle) * speed;
+          balloonY += Math.sin(angle) * speed;
+          mainBalloon.style.left = balloonX + 'px';
+          mainBalloon.style.top = balloonY + 'px';
+        }
+
+        if (Math.random() < 0.006) wanderBalloon();
+        animationFrame = requestAnimationFrame(animateBalloon);
+      }
+
+      animateBalloon();
+      setInterval(wanderBalloon, 2500);
+
+      // ---------- NO button: move anywhere, never disappear ----------
+      let noEscaped = false;
+
+      function moveNoButton(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        const btnWidth = noBtn.offsetWidth || 100;
+        const btnHeight = noBtn.offsetHeight || 60;
+        const padding = 15;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        let newX = padding + Math.random() * (vw - btnWidth - padding * 2);
+        let newY = padding + Math.random() * (vh - btnHeight - padding * 2);
+        newX = Math.min(vw - btnWidth - 5, Math.max(5, newX));
+        newY = Math.min(vh - btnHeight - 5, Math.max(5, newY));
+
+        noBtn.classList.add('escaped');
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+        noBtn.style.position = 'fixed';
+        noBtn.style.transform = `scale(0.92) rotate(${(Math.random() - 0.5) * 12}deg)`;
+        noBtn.style.zIndex = '999';
+        noBtn.style.pointerEvents = 'auto';
+        noBtn.style.margin = '0';
+        noBtn.style.width = 'auto';
+        noBtn.style.minWidth = '80px';
+        noBtn.style.boxShadow = '0 8px 0 #a07b84, 0 14px 28px rgba(0,0,0,0.5)';
+        noBtn.style.background = '#f2d7de';
+        noBtn.style.opacity = '1';
+        noBtn.style.display = 'block';
+
+        noEscaped = true;
+
+        if (!messageBox.innerHTML.includes('I knew')) {
+          messageBox.innerHTML = `<span>😉 Nice try, Kiwi! Say YES 💕</span>`;
+          setTimeout(() => {
+            if (messageBox.innerHTML.includes('Nice try')) {
+              messageBox.innerHTML = `<span>💭 click YES or NO 💭</span>`;
+            }
+          }, 1600);
+        }
+
+        wanderBalloon();
+      }
+
+      noBtn.addEventListener('mouseenter', moveNoButton);
+      noBtn.addEventListener('click', moveNoButton);
+      noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+
+      // ---------- YES button ----------
+      yesBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        messageBox.innerHTML = `
+          <span class="heart-big">💖 I knew you'd say YES, Kiwi! 💖</span>
+          <strong>✨ You made my day! ✨</strong>
+          <span style="font-size:1.1rem; background: rgba(255,200,215,0.15); padding: 0.15rem 1rem; border-radius: 40px; margin-top: 4px; display:inline-block;">
+            💕 Can't wait to see you, Kavita baby 💕
+          </span>
+          <span style="font-size:0.8rem; opacity:0.7; margin-top: 2px;">💋 with all my heart 💋</span>
+        `;
+
+        mainBalloon.style.fontSize = '6.5rem';
+        mainBalloon.style.filter = 'drop-shadow(0 22px 32px rgba(255, 80, 120, 0.9))';
+        setTimeout(() => {
+          mainBalloon.style.fontSize = '4rem';
+          mainBalloon.style.filter = 'drop-shadow(0 16px 20px rgba(255, 40, 80, 0.5))';
+        }, 2200);
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const btnW = noBtn.offsetWidth || 100;
+        const btnH = noBtn.offsetHeight || 60;
+
+        noBtn.classList.add('escaped');
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = (vw - btnW - 20) + 'px';
+        noBtn.style.top = (vh - btnH - 20) + 'px';
+        noBtn.style.transform = 'scale(0.85) rotate(-3deg)';
+        noBtn.style.opacity = '0.6';
+        noBtn.style.pointerEvents = 'auto';
+        noBtn.style.zIndex = '999';
+        noBtn.style.boxShadow = '0 6px 0 #a07b84, 0 10px 20px rgba(0,0,0,0.4)';
+        noBtn.style.background = '#e8d5da';
+        noBtn.style.display = 'block';
+
+        yesBtn.style.background = '#ff8aae';
+        yesBtn.style.boxShadow = '0 0 30px #ff5a85, 0 6px 0 #b14d6b';
+        yesBtn.style.transform = 'scale(1.04)';
+        yesBtn.style.transition = 'all 0.2s';
+      });
+
+      // ---------- resize handler ----------
+      window.addEventListener('resize', function() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const margin = 40;
+        balloonX = Math.min(w - 60, Math.max(margin, balloonX));
+        balloonY = Math.min(h - 60, Math.max(margin, balloonY));
+        mainBalloon.style.left = balloonX + 'px';
+        mainBalloon.style.top = balloonY + 'px';
+        targetX = balloonX;
+        targetY = balloonY;
+
+        if (noBtn.classList.contains('escaped')) {
+          const btnW = noBtn.offsetWidth || 100;
+          const btnH = noBtn.offsetHeight || 60;
+          let left = parseFloat(noBtn.style.left) || 0;
+          let top = parseFloat(noBtn.style.top) || 0;
+          left = Math.min(w - btnW - 5, Math.max(5, left));
+          top = Math.min(h - btnH - 5, Math.max(5, top));
+          noBtn.style.left = left + 'px';
+          noBtn.style.top = top + 'px';
+        }
+      });
+
+      mainBalloon.addEventListener('click', function() {
+        wanderBalloon();
+        mainBalloon.style.transform = 'scale(1.3)';
+        setTimeout(() => { mainBalloon.style.transform = 'scale(1)'; }, 250);
+      });
+
+      console.log('💕 Love is in the air — for Kavita baby! 💕');
+    })();
+  </script>
+</body>
+</html>
